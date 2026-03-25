@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Vibe - Catálogo</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Importa os ícones do Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- BANNER DO OCEANO SOMBRIO -->
+  <div class="banner">
+    <div class="overlay">
+      <h1 class="titulo-catalogo">Catálogo de Biquínis</h1>
+    </div>
+  </div>
+
+  <header>
+    <nav>
+      <!-- Instagram -->
+      <a href="https://instagram.com/oceanvibee_" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+  
+      <!-- WhatsApp -->
+      <a href="https://wa.me/556195886775" target="_blank" title="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+  
+      <!-- Carrinho -->
+      <a href="#" id="iconeCarrinho" class="carrinho-header" onclick="abrirCarrinho()" title="Carrinho">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="contadorCarrinho" class="badge"></span>
+      </a>
+    </nav>
+  </header>
+  
+  <main>
+    <div class="produtos">
+      <!-- Produto 1 -->
+      <div class="produto" onclick="abrirModal('Biquíni Azul Marinho', 119.90, 'imagens/biquini1.jpg')">
+        <img src="imagens/biquini1.jpeg" alt="Biquíni modelo 1">
+        <h3>Biquíni Azul Marinho</h3>
+        <p>R$ 119,90</p>
+      </div>
+
+      <!-- Produto 2 -->
+      <div class="produto" onclick="abrirModal('Biquíni Verde Água', 109.90, 'imagens/biquini2.jpg')">
+        <img src="imagens/biquini2.jpeg" alt="Biquíni modelo 2">
+        <h3>Biquíni Verde Água</h3>
+        <p>R$ 109,90</p>
+      </div>
+
+      <!-- Produto 3 -->
+      <div class="produto" onclick="abrirModal('Biquíni Rosa Coral', 99.90, 'imagens/biquini3.jpg')">
+        <img src="imagens/biquini3.jpeg" alt="Biquíni modelo 3">
+        <h3>Biquíni Rosa Coral</h3>
+        <p>R$ 99,90</p>
+      </div>
+
+      <!-- Produto 4 -->
+      <div class="produto" onclick="abrirModal('Biquíni Preto Clássico', 129.90, 'imagens/biquini4.jpg')">
+        <img src="imagens/biquini4.jpeg" alt="Biquíni modelo 4">
+        <h3>Biquíni Preto Clássico</h3>
+        <p>R$ 129,90</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Painel lateral do carrinho -->
+  <aside id="painelCarrinho">
+    <button id="fecharCarrinho" onclick="fecharCarrinho()">×</button>
+    <h2>Seu Carrinho</h2>
+    <ul id="itensCarrinho"></ul>
+    <p id="totalCarrinho">Total: R$ 0,00</p>
+
+    <div class="metodos-pagamento">
+      <h3>Forma de pagamento:</h3>
+      <label><input type="radio" name="pagamento" value="cartao"> Cartão</label><br>
+      <label><input type="radio" name="pagamento" value="pix"> PIX</label><br>
+    </div>
+    
+    <button class="limpar-btn" onclick="limparCarrinho()">🗑 Limpar Carrinho</button>
+    <button class="finalizar-btn" onclick="finalizarCompra()">Finalizar Compra</button>
+  </aside>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div id="modalProduto" class="modal">
+    <div class="modal-conteudo">
+      <button class="fechar-modal" onclick="fecharModal()">×</button>
+      <img id="modalImagem" src="" alt="Produto" />
+      <h2 id="modalNome"></h2>
+      <p id="modalPreco"></p>
+
+      <div class="tamanhos">
+        <p><strong>Tamanhos:</strong></p>
+        <div class="opcoes-tamanho">
+          <button onclick="selecionarTamanho('P')">P</button>
+          <button onclick="selecionarTamanho('M')">M</button>
+          <button onclick="selecionarTamanho('G')">G</button>
+        </div>
+      </div>
+
+      <button id="btnAdicionarCarrinho">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
